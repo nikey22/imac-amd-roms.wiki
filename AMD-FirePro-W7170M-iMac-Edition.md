@@ -9,5 +9,5 @@ iMac (27-inch, Mid 2010)
 iMac (27-inch, Late 2009)  
 iMac (27-inch, Late 2011) fails reboot  
 
-MacOS Integration:
+**MacOS Integration:**  
 This GPU-type is actually used internally in a iMac (Retina 5K, 27-inch, Late 2015), model Identifier: iMac17,1, and therefore has native MacOS support! It uses the AMD9000Controller.kext and the AMDTongaGraphicsAcccelerator - RadeonX4000.kext which also natively runs in MacOS. The AMDMTLBronzeDriver is used to initialize its Metal capability. The default framebuffer is in use: RadeonFrameBuffer:
