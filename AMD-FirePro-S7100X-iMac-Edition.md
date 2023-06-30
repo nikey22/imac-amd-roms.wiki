@@ -18,7 +18,7 @@ I've put together a ROM for testing by downloading a HP version from Techpowerup
 
 **Mods to this rom:**  
 - **LVDMAOutputcontrol** patched to turn on the extra missing registers
-- patched DeviceID to `0x6939` which MacOS will allow AMDRadeonX4000 acceleration kext to initialize the card since it is present in the `IOPCIMatch` natively.
+- patched DeviceID to `0x6939` which MacOS will allow AMDRadeonX4000 acceleration kext to initialize the card since it is present in the `IOPCIMatch` string natively.
 - GOP Version 1.69 - (needs OpenCore for now)
 - kept 384kB data at end, I think this is needed for vram functionality, possibly this is server ram redundancy ECC?; Don't touch it or delete it.
 -**Firmwareinfo** module modded to allow `USHORT GPUControlsBL:1 = 0x0000`, basically just changed `401Fh` to `403Fh` to allow this to be turned on.
