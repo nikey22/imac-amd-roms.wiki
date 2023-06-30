@@ -66,3 +66,43 @@ as previously stated in other posts, thank you [@Ausdauersportler](https://forum
 <data>AQAAAA==</data>
 </dict>
 ```  
+This ROM should be compatible with the following VRAMs:
+Hynix, H5GC4H24AJR (my test card)
+Samsung, K4G41325FC
+Micron, EDW4032BABG
+
+**MacOS Testing:**  
+-High Sierra (used for testing)
+-It will likely show up as "AMD R9 xxx" with certain versions of OCLP (Lilu+Whatevergreen). This however does not affect functioning, it is only cosmetic
+-I have not tested this on higher versions of MacOS; But I see no reason to believe it won't work
+-I was able to get it recognized in Windows 7 BootCamp partition; I have not tried Windows 10
+-There is full control of brightness natively
+-sleep works okay
+-reboot works okay
+- I was able to get the secondary display working as well:
+- temp monitoring is not available (I use macFans)  
+![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/W7170M_corei3.png)
+![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/Displays_W7170M.png)  
+
+**Windows 7 Bootcamp:**  
+- uninstall the driver that windows 7 bootcamp loads up automatically by going into Device Manager/Display Adapters
+- It will go to 640x800 bit mode once uninstalled
+- run the following application from the AMD.com website: radeon-software-adrenalin-2020-22.2.3-minimalsetup-220224_web; It will want to install R9 M390X, this is correct.
+- it will install drivers and full software in the C:\AMD folder.
+- it will asked to restart the machine
+- you will ofcourse need to add the `EnableBrightnessControl =1` and `RMBrightnessControlFlags 0x400` to the:
+`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Video\{6B6D9927-652B-4CEB-9650-5A45EE49FDF0}` ; It has the most entries: `0000`, `0001`, `0002`, `0003`, `0004`, `0005`
+- now if you go to Display Adapters, you will see: "AMD Radeon (TM) R9 M390X", this is the correct driver set for this video card:  
+![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/R9_M390X_850Mhz_AMD_drivers_gpuz.gif)  
+
+
+**Performance:**  
+The scores are not very impressive, because I have a stock core i3 that I tested it on. The FPS became 60s average when I was initially testing it on the 2011 iMac - corei7 before discovering the nvram issue:  
+![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/W7170M_Valley_Scores.png)  
+
+I am able to play ASTRONEER® on Steam comfortably, even on a corei3 computer!
+I would still consider this card experimental, but I have been using it now for a few months without problems.
+I'm unsure of the price, but usually they increase once word gets out of a vbios that is MacOS compatible.
+I will continue to update this post as new ideas emerge.
+
+I'll thank the usual suspects: [@Ausdauersportler](https://forums.macrumors.com/members/1199136/), [@internetzel](https://forums.macrumors.com/members/959462/) , [@m0bil](https://forums.macrumors.com/members/1235134/), [@dfranetic](https://forums.macrumors.com/members/1248411/), and others for their ideas and testing.
