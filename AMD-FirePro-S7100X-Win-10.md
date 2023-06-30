@@ -18,10 +18,12 @@ If we want this to work in the Windows environment, the revision ID (REV_) of th
 "%AMD6939.3%" = ati2mtag_Tonga, PCI\VEN_1002&DEV_6939&REV_F1
 ```
 
-Here we can see that 3 things needs to be correctly set:
+Here we can see that 3 things needs to be correctly set:  
+```
 Vendor ID (VEN_) : 1002
 Device ID (DEV_) : 6939
 Revision, (REV_) : 00/F0/F1
+```  
 
 The areas to patch in the header are below:
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/S7100X-header.png)  
