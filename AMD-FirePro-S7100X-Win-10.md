@@ -28,8 +28,8 @@ Revision, (REV_) : 00/F0/F1
 The areas to patch in the header are below:
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/S7100X-header.png)  
 
-Bookmark 1 - highlights the 3 byte code used to set the Device ID (DEV_)
-Bookmark 2 - highlights the Revision code (REV_) that needs to be set correctly to one of the 3 options above.
+**Highlight 1** - highlights the 3 byte code used to set the Device ID (DEV_)  
+**Highlight 2** - highlights the Revision code (REV_) that needs to be set correctly to one of the 3 options above.  
 
 Therefore in summary, a stock 0x6929 REV 01 FirePro S7100X video card (not recognized by macOS), can be altered to appear as a 0x6939 REV 00 FirePro S7100X. It now has the advantage of being completely recognized by the macOS accelerators and should be identified with full acceleration by the Windows 10 Adrenalin drivers:  
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/GPUZ-Adrenaline.png)  
