@@ -1,5 +1,5 @@
 
-
+![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/S7100X_header_macrumors.png)  
 This thread will chronicle my efforts to get the AMD card working on these class machines.
 
 The **AMD FirePro S7100X** was a professional mobile graphics chip by AMD, launched on May 25th, 2016. Built on the 28nm process, and based on the Amethyst graphics processor, in its Amethyst XT variant, the chip supports DirectX 12. The Focus will be to adapt it fully to work in the MacOS environment similar to how we managed to get the sister card, the W7170M working.
