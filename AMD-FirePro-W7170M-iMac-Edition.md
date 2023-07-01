@@ -87,7 +87,7 @@ Micron, EDW4032BABG
 ## **Windows 7 Bootcamp**  
 - uninstall the driver that windows 7 bootcamp loads up automatically by going into Device Manager/Display Adapters
 - It will go to 640x800 bit mode once uninstalled
-- run the following application from the AMD.com website: ![image](https://www.amd.com/en/support/kb/release-notes/rn-rad-win-22-2-3); It will want to install R9 M390X, this is correct.
+- run the following application from the AMD.com website [Adrenalin 22.2.3 drivers](https://www.amd.com/en/support/kb/release-notes/rn-rad-win-22-2-3); It will want to install R9 M390X, this is correct.
 - it will install drivers and full software in the C:\AMD folder.
 - it will asked to restart the machine
 - you will ofcourse need to add the `EnableBrightnessControl =1` and `RMBrightnessControlFlags 0x400` to the:
