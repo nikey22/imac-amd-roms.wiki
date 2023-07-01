@@ -1,3 +1,5 @@
+
+The FirePro S7100X was a professional mobile graphics chip by AMD, launched on May 25th, 2016. Built on the 28 nm process, and based on the Amethyst graphics processor, in its Amethyst XT variant, the chip supports DirectX 12.
 This GPU will be identified by the macOS as AMD FirePro R9 285 8GB - this is purely cosmetic!
 
 Tested systems:
