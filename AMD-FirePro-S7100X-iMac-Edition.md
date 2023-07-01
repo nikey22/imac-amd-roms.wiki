@@ -45,15 +45,6 @@ You can see the multiple register values that are codded to the framebuffer via 
 
 I've put together a ROM for testing by downloading a HP version from Techpowerup.
 
-
-**Mods to this rom:**  
-- **LVDMAOutputcontrol** patched to turn on the extra missing registers
-- patched DeviceID to `0x6939` which MacOS will allow AMDRadeonX4000 acceleration kext to initialize the card since it is present in the `IOPCIMatch` string natively.  
-- GOP Version 1.69 - (needs OpenCore for now)  
-- kept 384kB data at end, I think this is needed for vram functionality, possibly this is server ram redundancy ECC?; Don't touch it or delete it.  
-- **Firmwareinfo** module modded to allow `USHORT GPUControlsBL:1 = 0x0000`, basically just changed `401Fh` to `403Fh` to allow this to be turned on.  
-- **OBJ-Info** changed to allow internal screen and 1 miniDVI screen to turn on
-
 **Success Stories:**   
 @Pacific1972 [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
 @prafuknly [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
@@ -101,6 +92,14 @@ Bingo!, no more "Microsoft Basic Display Adapter". You will noticed that Windows
 The .rom file below has all the necessary patches applied.
 Furthermore, it has been boosted to 750Mhz for GPU clock and 1300Mhz for Memory. I can show you in a different post how to manipulate these entries in the powerplay module. It probably can tolerate a lot higher as it is a server card:  
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/GPUz-Sensors.png)  
+
+## Mods to this rom  
+- **LVDMAOutputcontrol** patched to turn on the extra missing registers
+- patched DeviceID to `0x6939` which MacOS will allow AMDRadeonX4000 acceleration kext to initialize the card since it is present in the `IOPCIMatch` string natively.  
+- GOP Version 1.69 - (needs OpenCore for now)  
+- kept 384kB data at end, I think this is needed for vram functionality, possibly this is server ram redundancy ECC?; Don't touch it or delete it.  
+- **Firmwareinfo** module modded to allow `USHORT GPUControlsBL:1 = 0x0000`, basically just changed `401Fh` to `403Fh` to allow this to be turned on.  
+- **OBJ-Info** changed to allow internal screen and 1 miniDVI screen to turn on
 
 
 Setup:
