@@ -43,13 +43,6 @@ Okay, more good news. The backlight can be controlled by a simple module. Now, t
 
 You can see the multiple register values that are codded to the framebuffer via the WS_FB_WIN etc.. Undoubtedly some of these will be for varying the power level to the backlight of the display.
 
-I've put together a ROM for testing by downloading a HP version from Techpowerup.
-
-**Success Stories:**   
-@Pacific1972 [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
-@prafuknly [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
-
-
 ## Windows 10 Integration
 It is not possible to arbitrarily assign any device ID (DEVID) to the MMX video card. One solution that AMD uses for setting a DEVID is to use six bits of straps and 10 bits of fuses to set the 16-bit DEVID. Fuses are an internal component of the GPU die and can pull either high or low to simulate a 1 or 0 to set a part of the DEVID. This is hard-coded during manufacturing and is unalterable.
 
@@ -93,7 +86,8 @@ The .rom file below has all the necessary patches applied.
 Furthermore, it has been boosted to 750Mhz for GPU clock and 1300Mhz for Memory. I can show you in a different post how to manipulate these entries in the powerplay module. It probably can tolerate a lot higher as it is a server card:  
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/S7100X/GPUz-Sensors.png)  
 
-## Mods to this rom  
+## Modifications to the .ROM  
+- Techpowerup website - HP variant ROM chosen as base 
 - **LVDMAOutputcontrol** patched to turn on the extra missing registers
 - patched DeviceID to `0x6939` which MacOS will allow AMDRadeonX4000 acceleration kext to initialize the card since it is present in the `IOPCIMatch` string natively.  
 - GOP Version 1.69 - (needs OpenCore for now)  
@@ -101,6 +95,9 @@ Furthermore, it has been boosted to 750Mhz for GPU clock and 1300Mhz for Memory.
 - **Firmwareinfo** module modded to allow `USHORT GPUControlsBL:1 = 0x0000`, basically just changed `401Fh` to `403Fh` to allow this to be turned on.  
 - **OBJ-Info** changed to allow internal screen and 1 miniDVI screen to turn on
 
+## Success Stories  
+@Pacific1972 [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
+@prafuknly [Macrumors Link](https://forums.macrumors.com/threads/2010-imac-graphics-card-amd-firepro-w7170m.2338687/page-3?post=31856946#post-31856946)  
 
 Setup:
 - boots macOS High Sierra even without OpenCore support, DRM and more recent macOS need OpenCore
