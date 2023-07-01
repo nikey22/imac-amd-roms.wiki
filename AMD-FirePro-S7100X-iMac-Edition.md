@@ -33,4 +33,4 @@ Setup:
 - boots macOS High Sierra even without OpenCore support, DRM and more recent macOS need OpenCore
 
 Development:
-- Thanks to [@Ausdaursportler] and [@internetzel](https://forums.macrumors.com/members/959462/) for their dedication and time helping to get the card working!
+- Thanks to [@Ausdaursportler] and [internetzel](https://forums.macrumors.com/members/959462/) for their dedication and time helping to get the card working!
