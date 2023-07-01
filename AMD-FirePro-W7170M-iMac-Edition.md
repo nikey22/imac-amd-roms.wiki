@@ -72,13 +72,13 @@ Samsung, K4G41325FC
 Micron, EDW4032BABG
 
 ## **MacOS Testing**  
--High Sierra (used for testing)
--It will likely show up as "AMD R9 xxx" with certain versions of OCLP (Lilu+Whatevergreen). This however does not affect functioning, it is only cosmetic  
--I have not tested this on higher versions of MacOS; But I see no reason to believe it won't work  
--I was able to get it recognized in Windows 7 BootCamp partition; I have not tried Windows 10  
--There is full control of brightness natively  
--sleep works okay  
--reboot works okay  
+- High Sierra (used for testing)
+- It will likely show up as "AMD R9 xxx" with certain versions of OCLP (Lilu+Whatevergreen). This however does not affect functioning, it is only cosmetic  
+- I have not tested this on higher versions of MacOS; But I see no reason to believe it won't work  
+- I was able to get it recognized in Windows 7 BootCamp partition; I have not tried Windows 10  
+- There is full control of brightness natively  
+- sleep works okay  
+- reboot works okay  
 - I was able to get the secondary display working as well:  
 - temp monitoring is not available (I use macFans)    
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/W7170M_corei3.png)
