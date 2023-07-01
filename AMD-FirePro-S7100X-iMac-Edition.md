@@ -1,9 +1,11 @@
 
-The FirePro S7100X was a professional mobile graphics chip by AMD, launched on May 25th, 2016. Built on the 28 nm process, and based on the Amethyst graphics processor, in its Amethyst XT variant, the chip supports DirectX 12.
-This GPU will be identified by the macOS as AMD FirePro R9 285 8GB - this is purely cosmetic!
+
+This thread will chronicle my efforts to get the AMD card working on these class machines.
+
+The **AMD FirePro S7100X** was a professional mobile graphics chip by AMD, launched on May 25th, 2016. Built on the 28nm process, and based on the Amethyst graphics processor, in its Amethyst XT variant, the chip supports DirectX 12. The Focus will be to adapt it fully to work in the MacOS environment similar to how we managed to get the sister card, the W7170M working.
 
 Tested systems:
-- iMac12,2: sleep/wake broken - black screen on cold boot needs PRAM reset each time
+- iMac12,2: sleep/wake - causes black screen on cold boot/PRAM reset required
 - iMac11,1: no problems
 - iMac11,3: no problems
 
