@@ -4,13 +4,9 @@ Tested systems:
 - iMac12,2: sleep/wake broken - black screen on cold boot needs PRAM reset each time
 - iMac11,1: no problems
 - iMac11,3: no problems
-- iMac10,1: not tested, but should work like in iMac11,x
 
 Memory support:
 Samsung
-
-Known issues:
-- does not run reliably in the iMac12,2
 
 Known features:
 - Airplay is working until Catalina as with any other AMD metal card on iMac11,x and iMac12,2 (without using QuickSync)
