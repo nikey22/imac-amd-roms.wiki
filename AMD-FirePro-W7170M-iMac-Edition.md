@@ -11,13 +11,13 @@ iMac (27-inch, Mid 2010)
 iMac (27-inch, Late 2009)  
 iMac (27-inch, Late 2011) fails reboot  
 
-## **MacOS Integration:**  
+## **MacOS Integration**  
 This GPU-type is actually used internally in a iMac (Retina 5K, 27-inch, Late 2015), model Identifier: iMac17,1, and therefore has native MacOS support! It uses the AMD9000Controller.kext and the AMDTongaGraphicsAcccelerator - RadeonX4000.kext which also natively runs in MacOS. The AMDMTLBronzeDriver is used to initialize its Metal capability. The default framebuffer is in use: RadeonFrameBuffer:  
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/AMD9000Controller_log.png)
 The device ID for my particular card is 0x6921-1002, as you can see it is already natively supported.  
 
 
-**SSH Access:**  
+## **SSH Access**  
 The first thing we do before any reverse engineering, is to see if the card is electrically detected by the machine and initializes at bootup:  
 ```Adapter  0    SEG=0000, BN=01, DN=00, PCIID=69211002, SSID=69211002)
     Asic Family        :  Tonga (Slave)
@@ -35,7 +35,7 @@ The first thing we do before any reverse engineering, is to see if the card is e
 We can see here the base Vbios is a `DELL BR46629.001` revision
 
 
-**vBios Mods:**
+## **vBios Mods**
 The vbios is the typical ATOMBIOS used by AMD which is limited by its BAR to 128kb. This is just enough space for the header information, vga_bootloader info, data & command tables, and finally a modest sized GOP. Unfortunately a Mac_GOP will not fit within the 128Kb size limitation. So this vBios mod depends on OCLP for full use:
 - I modified the object table to work with our current iMac models: eDP:14, GraphicObjectsID:2021, I2CID:92, SenseID:03.
 - I increased the firmwareinfo bootupVDDCIVoltage to 950mV (I wonder if this will help integration into the 2011 models?)
@@ -44,7 +44,7 @@ The vbios is the typical ATOMBIOS used by AMD which is limited by its BAR to 128
 - If in the future we integrate this with a EFI Mac_GOP, I will add the correct header information. For now, the DELL original works perfect.
 - I used a PC UEFI GOP (AMD GOP 1.69.0.15.50-signature removed) as our GOP-of-choice to communicate with OC and/or OCLP, so you will not get a native MacOS boot picker screen, but instead the OpenCore one.  
 
-**OpenCore (OCLP) Mods:**  
+## **OpenCore (OCLP) Mods**  
 Thank you to [@khronokernel](https://forums.macrumors.com/members/1235275/) for his incredible work on this.
 Tested on OCLP 0.3.3, but should work with latest release.
 
@@ -71,7 +71,7 @@ Hynix, H5GC4H24AJR (my test card)
 Samsung, K4G41325FC
 Micron, EDW4032BABG
 
-**MacOS Testing:**  
+## **MacOS Testing**  
 -High Sierra (used for testing)
 -It will likely show up as "AMD R9 xxx" with certain versions of OCLP (Lilu+Whatevergreen). This however does not affect functioning, it is only cosmetic
 -I have not tested this on higher versions of MacOS; But I see no reason to believe it won't work
@@ -84,7 +84,7 @@ Micron, EDW4032BABG
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/W7170M_corei3.png)
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/Displays_W7170M.png)  
 
-**Windows 7 Bootcamp:**  
+## **Windows 7 Bootcamp**  
 - uninstall the driver that windows 7 bootcamp loads up automatically by going into Device Manager/Display Adapters
 - It will go to 640x800 bit mode once uninstalled
 - run the following application from the AMD.com website: radeon-software-adrenalin-2020-22.2.3-minimalsetup-220224_web; It will want to install R9 M390X, this is correct.
@@ -96,7 +96,7 @@ Micron, EDW4032BABG
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/R9_M390X_850Mhz_AMD_drivers_gpuz.gif)  
 
 
-**Performance:**  
+## **Performance**  
 The scores are not very impressive, because I have a stock core i3 that I tested it on. The FPS became 60s average when I was initially testing it on the 2011 iMac - corei7 before discovering the nvram issue:  
 ![image](https://github.com/nikey22/imac-amd-roms/blob/main/images/W7170M/W7170M_Valley_Scores.png)  
 
